@@ -87,7 +87,8 @@ dialog select{width:100%;margin-top:8px}
 <div><label for="when">מתי להתחיל</label><input id="when" type="datetime-local"></div>
 <div><label for="notes">הערות (לא חובה)</label><textarea id="notes" placeholder="למשל: תיקייה מסוימת שייכת למשפחה"></textarea></div>
 </div>
-<div class="btns"><button class="go" id="wa" type="button">שליחה בוואטסאפ</button><button class="alt" id="copy" type="button">העתקת ההודעה</button></div>
+<div class="btns"><button class="go" id="sendBtn" type="button">שליחה</button></div>
+<p class="note" id="sent" role="status" aria-live="polite"></p>
 <p class="note">בזמן הסידור עדיף לא לעבוד על המחשב. זה יכול לקחת כמה שעות, ואחר כך הכול יופיע במקום החדש.</p>
 </div></section>
 <dialog id="dlg"><form method="dialog">
@@ -151,8 +152,19 @@ function msg(){
  const ch=Object.entries(st.moves).map(([i,c])=>{const x=F.find(y=>y.i==i);return `• "${x.n}" אל ${cats[c]}`});
  return ['עברתי על הסידור של המחשב.',ch.length?'שינויים:\n'+ch.join('\n'):'אין שינויים, אפשר כמו שזה.','מתי להתחיל: '+(w||'עוד לא בחרתי'),st.notes.trim()?'הערות: '+st.notes.trim():'','קוד: '+(Object.entries(st.moves).map(([i,c])=>i+'>'+c).join(',')||'0')].filter(Boolean).join('\n\n');
 }
-document.getElementById('wa').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent(msg()),'_blank','noopener')});
-document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(msg());b.textContent='הועתק ✓'}catch(err){b.textContent='לא הצליח להעתיק'}setTimeout(()=>b.textContent='העתקת ההודעה',2500)});
+const sendBtn=document.getElementById('sendBtn'),sent=document.getElementById('sent');
+sendBtn.addEventListener('click',async()=>{
+ if(!st.when){sent.textContent='צריך לבחור מתי להתחיל.';when.focus();return}
+ sendBtn.disabled=true;sent.textContent='שולח…';
+ try{
+  const r=await fetch('https://mom-relay.vercel.app/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({moves:Object.entries(st.moves).map(([i,c])=>[+i,c]),when:st.when,notes:st.notes.slice(0,2000)})});
+  if(!r.ok)throw new Error(r.status);
+  sent.innerHTML='';const p=document.createElement('b');p.textContent='נשלח ✓ ';sent.append(p,'הסידור יתחיל ב'+msg().split('מתי להתחיל: ')[1].split('\n')[0]+'. אפשר לשנות ולשלוח שוב.');
+ }catch(e){
+  sent.innerHTML='';sent.append('לא הצליח לשלוח. ');const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(msg());a.target='_blank';a.rel='noopener';a.textContent='אפשר לשלוח בוואטסאפ במקום';sent.append(a);
+ }
+ sendBtn.disabled=false;
+});
 draw();
 }
 </script>
