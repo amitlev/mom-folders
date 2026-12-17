@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<!-- Privacy: this is a public copy. Folders named after students or family members were hidden on purpose.
+     They appear only as a count ("תיקיות פרטיות"), cannot be moved from this page, and are still part of the plan. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סידור המחשב של אמא</title>
+<meta name="claude:search" content="Hebrew page showing a proposed new folder layout for a home computer, grouped into five main folders with sub-folders inside. The reader clicks a sub-folder to move it to a different folder, picks a date and time to start, and sends the changes by WhatsApp. Looks like a clean board of labelled folder chips under coloured headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--soft:light-dark(#5b6770,#a9b6bd);--panel:light-dark(#e3ecf0,#18262d);--line:light-dark(#c9d6dc,#2c3e47);--slate:light-dark(#2e6f8e,#7fb8d3);--red:light-dark(#e3120b,#ff6a5f);--chip:light-dark(#ffffff,#10191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:18px;margin:0 0 10px;font-weight:700}
+p{margin:0}
+.top{background:var(--slate);color:#fff}
+.top p{font-size:19px;max-width:62ch;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.tile{display:block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:16px;color:#fff;text-decoration:none;min-height:96px}
+.tile b{display:block;font-size:21px}
+.tile span{font-size:15px;opacity:.9}
+.tile:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+#q{flex:1 1 260px;max-width:420px}
+.status{color:var(--soft)}
+.status b{color:var(--red)}
+section.top-folder{border-top:1px solid var(--line)}
+section.top-folder>.wrap>p{color:var(--soft);margin:8px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--panel);border-radius:12px;padding:16px}
+.card .sub{font-size:14px;color:var(--soft);margin:-6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;display:inline-flex;align-items:center;gap:6px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;text-align:start}
+.chip.priv{cursor:default;border-style:dashed;color:var(--soft)}
+.chip small{color:var(--soft);font-size:13px}
+.chip:hover{border-color:var(--slate)}
+.chip.moved{border:2px solid var(--red)}
+.chip.moved::after{content:"הועבר";font-size:13px;color:var(--red);font-weight:700}
+.chip.hide{display:none}
+.loose{font-size:14px;color:var(--soft);margin-top:10px}
+.lock{font-size:15px;color:var(--soft)}
+.send{background:var(--panel)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+label{display:block;font-weight:500;margin-bottom:6px}
+textarea{width:100%;min-height:96px}
+.form input{width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+button{font:inherit;font-size:17px;font-weight:700;border:0;border-radius:10px;padding:12px 22px;min-height:48px;cursor:pointer}
+.go{background:#1a7f4b;color:#fff}
+.alt{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+#changes{margin:14px 0 0;padding-inline-start:20px}
+#changes li{margin-bottom:6px}
+#changes button{font-size:14px;padding:4px 10px;min-height:32px;margin-inline-start:8px}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+dialog{border:0;border-radius:14px;padding:24px;max-width:min(460px,92vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{font-size:21px}
+dialog select{width:100%;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>כך יסודרו התיקיות במחשב</h1>
+<p>כל התיקיות שלך יעברו לחמש תיקיות ראשיות בתוך "מסמכים". שום קובץ לא נמחק. רוצה שתיקייה תהיה במקום אחר? לוחצים עליה ובוחרים לאן. בסוף העמוד בוחרים מתי להתחיל ושולחים.</p>
+<nav class="tiles" id="tiles"></nav>
+</div></header>
+<div class="band" style="padding-block:20px"><div class="wrap tools">
+<input id="q" type="search" placeholder="חיפוש תיקייה לפי שם" aria-label="חיפוש תיקייה">
+<span class="status" id="status"></span>
+</div></div>
+<main id="main"></main>
+<section class="band send" id="send"><div class="wrap">
+<h2>סיימת? שולחים</h2>
+<ul id="changes"></ul>
+<div class="form">
+<div><label for="when">מתי להתחיל</label><input id="when" type="datetime-local"></div>
+<div><label for="notes">הערות (לא חובה)</label><textarea id="notes" placeholder="למשל: תיקייה מסוימת שייכת למשפחה"></textarea></div>
+</div>
+<div class="btns"><button class="go" id="wa" type="button">שליחה בוואטסאפ</button><button class="alt" id="copy" type="button">העתקת ההודעה</button></div>
+<p class="note">בזמן הסידור עדיף לא לעבוד על המחשב. זה יכול לקחת כמה שעות, ואחר כך הכול יופיע במקום החדש.</p>
+</div></section>
+<dialog id="dlg"><form method="dialog">
+<h3 id="dlgT"></h3>
+<label for="dest">להעביר אל:</label>
+<select id="dest"></select>
+<div class="btns"><button class="go" value="ok" id="ok">העברה</button><button class="alt" value="back" id="back">להחזיר למקום המקורי</button><button class="alt" value="cancel">ביטול</button></div>
+</form></dialog>
+<script type="application/json" id="data">{"cats":["הוראה","הוראה/אנגלית","הוראה/דוחות תלמידים","הוראה/דפי עבודה, משחקים ותבניות","הוראה/היסטוריה, גאוגרפיה ומולדת","הוראה/הערכה, מבדקים ומיצבים","הוראה/חגים","הוראה/חגים/חגי תשרי","הוראה/חגים/חנוכה","הוראה/חגים/ט\"ו בשבט","הוראה/חגים/ימי זיכרון, עצמאות וירושלים","הוראה/חגים/כללי","הוראה/חגים/ל\"ג בעומר ושבועות","הוראה/חגים/פורים","הוראה/חגים/פסח","הוראה/חומרי הוראה שונים","הוראה/חומרים ממורות ומאגרים","הוראה/חומרים ממורות ומאגרים/אסנת סבח","הוראה/חומרים ממורות ומאגרים/הילה בוכריס","הוראה/חומרים ממורות ומאגרים/הילה פלור","הוראה/חומרים ממורות ומאגרים/מאירה","הוראה/חומרים ממורות ומאגרים/שגית גלמן - חלומות בחינוך","הוראה/חומרים ממורות ומאגרים/שרון צדקיה","הוראה/חשבון","הוראה/חשבון/הנדסה","הוראה/כיתות ושנים","הוראה/ליקויי למידה וקשב - חומר מקצועי","הוראה/לשון ושפה","הוראה/מדעים","הוראה/מוכנות לכיתה א","הוראה/מצגות","הוראה/קריאה וכתיבה","הוראה/קריאה וכתיבה/אותיות וניקוד","הוראה/קריאה וכתיבה/הבנת הנקרא","הוראה/קריאה וכתיבה/כתיבה וכתיב","הוראה/קריאה וכתיבה/מודעות פונולוגית","הוראה/קריאה וכתיבה/קריאה ושטף","הוראה/תוכניות עבודה","הוראה/תלמידים","הוראה/תנ\"ך ויהדות","אישי ומשפחה","אישי ומשפחה/בית ורכב","אישי ומשפחה/תיקייה משפחתית","אישי ומשפחה/מכתבים וברכות","אישי ומשפחה/מלאכת יד ויצירה","אישי ומשפחה/משפחה","אישי ומשפחה/מתכונים ותזונה","אישי ומשפחה/נסיעות","אישי ומשפחה/תמונות","אישי ומשפחה/תמונות/שונות","כספים ומסמכים","כספים ומסמכים/ביטוחים","כספים ומסמכים/בריאות","כספים ומסמכים/חשבונות וקבלות","כספים ומסמכים/מסים וארנונה","כספים ומסמכים/מסמכים אישיים ותעודות","כספים ומסמכים/משפטי","גיבויים ישנים","לבדיקה","לבדיקה/דפי אינטרנט שמורים","לבדיקה/לא ממוין","לבדיקה/קבצים זמניים","לבדיקה/קיצורי דרך ישנים","לבדיקה/קישורים שמורים","לבדיקה/תוכנות והתקנות","לבדיקה/תוכנות וקבצי מערכת"],"folders":[[0,",תכנית עבודה חדשה לכתה ד",37,1],[1,"0לבית",60,18],[2,"1תשומת לב תשסח",26,16],[3,"2מתכונים",46,209],[4,"Aו- I בתחילת מילה",1,1],[5,"Aו- I בתחילת מילה 2",1,1],[6,"Favorites",63,376],[7,"I386",65,6692],[8,"Microsoft Clip Organizer",65,173],[9,"My Projects",65,1],[10,"Nero",65,1788],[11,"2021 - New folder",48,1],[12,"Program Files",65,5254],[13,"2022 - Scanned Documents",48,1],[14,"gnoms",28,4],[16,"2007 - rרשימה 1",48,1],[17,"2007 - rרשימה 2",48,1],[18,"א-ת",32,1],[19,"א-ת 1",32,1],[20,"אגדה",36,6],[21,"אגודת ניצן לקידום לקויי למידההפרעת קשב וריכוז בגיל בית הספר היסודי - ד”ר איריס מנור ופרופ' שמואל טיאנו_files",59,32],[22,"אוכל דיאטטי",46,2],[23,"2002 - אומדן",48,17],[26,"אותיות",32,79],[27,"אז מי אשם",36,1],[33,"אלישע נפרד מאליהו",39,1],[35,"אנגלית",1,7],[36,"אסטרטגיות",26,94],[37,"ארגון וסדר",26,6],[42,"ברכות",43,18],[43,"גאוגרפיה",4,11],[44,"גיבוי 2",57,935],[45,"גיבוי תמונות",57,188],[50,"2001 - גלגלים",48,7],[51,"גרמניה 1",47,1],[52,"גרמניה 2",47,1],[53,"גרמניה 3",47,1],[55,"דיאטה",46,2],[58,"דף חזרה מס 1",5,1],[59,"דף משבצות חכמות",36,2],[61,"הבנת הנקרא",33,177],[63,"הורדה",37,4],[64,"הטקסט המרכזי-הילה פלור",19,1],[65,"הילה פלור מוכנים בהשבון",19,2],[66,"היסטוריה",4,6],[67,"המכתב שלא נכתב",36,1],[68,"הנדסה",24,41],[69,"הסיפור העממי",36,59],[72,"הפרעת קשב_files",59,3],[73,"הקבצים שלי שהתקבלו",36,1],[74,"הקלטות",28,8],[76,"השרקן",36,1],[77,"השרקן המשך",36,1],[79,"חגים",11,50],[80,"חובות בשנת השתלמות",26,1],[81,"חוזר מנכל",26,1],[82,"חזרה למבחן בהיסטוריה",4,1],[83,"חזרה למבחן בהיסטוריה 1",4,1],[84,"חזרה למבחן בהיסטוריה 2",4,1],[85,"חזרה למבחן בהיסטוריה 3",4,1],[86,"חזרה למבחן בהיסטוריה 4",4,1],[87,"חזרה למבחן בחשבון",23,1],[88,"חזרה למבחן בחשבון 1",23,1],[89,"חזרה למבחן בחשבון 2",23,1],[90,"חזרה למבחן בחשבון 3",23,1],[91,"חזרה למבחן בחשבון 4",23,1],[92,"חזרה למבחן בתנך מלכים",39,4],[93,"חזרה למבחן תורה כתה ג 15.3_data",59,119],[94,"חטיף לטוטו",36,1],[95,"חנוכה",8,4],[96,"חשבון",23,326],[97,"חשבון הכרת הספרים",23,13],[99,"2008 - חתול",48,1],[100,"2006 - חתונה ת",48,676],[101,"טיסה שבוטלה",47,7],[108,"טפסים",60,4],[109,"טקסטים שונים",33,6],[110,"יום העצמאות 70_ 30 בתי האוכל הוותיקים בישראל - וואלה! אוכל_files",59,137],[111,"2006 - יומן מלחמה",48,3],[114,"ירושלים",10,39],[115,"כרם נבות",39,1],[116,"כרם נבות המשך",39,1],[118,"כתה ג",25,42],[119,"כתה ד",25,18],[121,"כתות ב'",25,42],[122,"כתות ב' תשסח",25,1],[123,"כתות ג",25,18],[124,"כתות ג תשסט",25,7],[125,"כתיבה",34,87],[135,"ליקויי למידה",26,5],[137,"ללא גלוטן",46,6],[139,"לשון",27,108],[140,"מאגר משימות בחשבון-דף הנחיה",23,1],[141,"מאגר תבניות",3,11],[142,"מאירה",20,55],[143,"מאירה חדש",20,32],[144,"מאירה ישר מהמייל",20,7],[145,"מאירה תשעב",20,9],[146,"מאירה תשעג",20,24],[147,"מאירה תשעז",20,301],[148,"מאמרים",26,14],[149,"מבדקים",5,21],[151,"מגילת רות",39,1],[152,"מגילת רות 1",39,1],[153,"מדונה 1 תכשיט",44,1],[154,"מדונה 2 תכשיט",44,1],[155,"מדעים-הקלטות",28,8],[156,"מה אפשר לדרוש ממורים 2",26,1],[157,"מודעות 1",35,1],[158,"מודעות פונולוגית",35,118],[159,"מודעות פונולוגית סרוק",35,27],[160,"מוז'י",36,1],[161,"מוכנות לחשבון",23,8],[164,"מילוי הוראות",27,10],[165,"מילות הוראה",27,1],[166,"מילות קישור",27,1],[167,"מילות קישור -מיון",27,1],[168,"מילות קישור סמניה",27,1],[169,"מיצב",5,23],[171,"מלאכת יד",44,5],[172,"מלים שמתחילות ב- e",1,1],[174,"מלכים ב פרק ב",39,1],[175,"מלכים ב פרק ב 1",39,1],[176,"ממאירה",20,57],[177,"ממאירה תשעא",20,48],[178,"מפויים שונים כמה גרסאות",60,24],[179,"מצגות",30,83],[181,"מקגינס",36,29],[182,"משולחן העבודה זמני",57,58],[183,"משחקי חשבון",23,23],[184,"משחקים",3,64],[186,"משימות הערכה - אתר השפה העברית_files",59,28],[187,"משל",36,1],[188,"משל האווזים",39,1],[189,"משפחת ארנבונים בפיקניק",36,1],[190,"מתוך ספרים",33,10],[191,"מתכונים",46,11],[192,"מתכונים חדשים",46,180],[194,"מתנות מן הטבע",28,1],[195,"נבואת ישעיהו",39,1],[196,"נבואת ישעיהו 2",39,1],[203,"נזקי מחשב נייד",41,1],[205,"סוף",60,19],[206,"2004 - סרטים וצילומים",48,55],[207,"2018 - סריקות",48,595],[211,"עידוד קריאה",36,25],[215,"פו מדבקות לכתיבה",34,1],[216,"פיסקאות",27,1],[218,"פשוט שמימי",36,1],[219,"ציורים",3,283],[220,"2007 - צילומים",48,107],[221,"צליל מילה סיפור",35,2],[222,"קואצינג",26,23],[223,"קורצאק",4,3],[224,"קטלוג משחקים",3,83],[225,"קטעי מידע",33,15],[226,"קטעים משלים וכד'",33,119],[229,"קריאה",36,183],[230,"קריאה עיוני",36,8],[237,"שטרות צד אחד",23,1],[239,"שיטות קריאה,",36,6],[240,"שיטת DDA_files",59,35],[241,"שילוב,תכנון",37,1],[245,"שמאי",41,88],[246,"שמירה על מי התהום",28,1],[248,"שפה",27,9],[249,"שפה במחשבה תחילה",27,1],[250,"שפן משו משו",36,1],[252,"שרה גיבורת נילי",4,1],[253,"תבניות",3,17],[254,"תבניות כתיבה",34,23],[255,"תבניות למשחקים",3,27],[256,"תכניות עבודה תשסו",37,3],[257,"תכניות- תחי  ע בודה תשסו",37,19],[258,"תכשיט 1",44,1],[262,"2005 - תמונה",48,1],[263,"תמונות מארהב",47,289],[264,"2006 - תמונות מהחתונה",48,25],[265,"2006 - תמונות מפסח",48,6],[269,"תנך",39,193],[271,"תעודות תשסו",5,101],[272,"תפקודים ניהוליים",26,4],[1099,"Hard Disk C",57,9072],[1100,"Hard Disk D",57,63],[1102,"New folder (2)",60,10],[1103,"2012 - New folder (3)",48,84],[1105,"המרות",60,5],[1107,"חרוזים",59,2046],[1108,"כתיבה (2)",34,84],[1109,"מאירה תשעג (2)",20,56],[1110,"מיצבים כתה ב)",5,14],[1111,"ממאירה (2)",20,163],[1112,"מתכוני בריאות",46,16],[1113,"קורס ליקויי למידה",26,21],[1114,"שולחן עבודה ישן",57,2218],[1115,"תיקיה חדשה",15,5],[1116,"תמונות",48,8613],[1118,"2009 - תמונות לאלבום",48,265],[1230,"2009 - New folder (4)",48,192],[1231,"tempbookshare_files",59,12],[1232,"איך לעשות דפוס ארנבת טילדה__files",59,46],[1233,"אסנת סבח",17,1009],[1234,"בובה",44,10],[1235,"הורדות חדשות",15,52],[1236,"הורדות חשבון (5)",23,9],[1238,"הורדות שפה",27,26],[1239,"הצלחתי",15,5],[1240,"וועד הבית",41,9],[1241,"חלומות",21,2],[1242,"כתיב",34,30],[1246,"מיצבים ב",5,23],[1247,"מיצבים ה",5,18],[1249,"מכונית חדשה",41,2],[1250,"מלאכת יד (2)",44,197],[1252,"מקראות הבנת הנקרא",33,126],[1253,"משרד התחבורה - תשלומי רישיון רכב_files",59,20],[1256,"עיצוב ללא שם - מסמך_files",59,41],[1257,"קורס ליקויי למידה (2)",26,22],[1377,"גרמניה",47,713],[1378,"לימודי תשסט",25,144],[1381,"מכבי",60,6],[1382,"ממתיא-חומרי למידה",15,19],[1383,"משחקי חשבון (2)",23,30],[1384,"משחקים)",3,20],[1385,"סריקה",15,74],[1386,"תיקיה חדשה (2)",15,10],[1519,"קסם השוקולד -שוקולד טבעוני ללא גלוטן _ חוברת הקורס_files",59,23],[3275,"אותיות (2)",32,4],[3276,"הילה בוכריס",18,24],[3277,"חלומות הכנה לכתה א",29,2],[3278,"מחלומות בחינוך",21,75],[3279,"משחקים לימודיים",3,28],[3280,"סדר אותיות האב- דפי תרגול וחזרה-אסנת סבח.pdf - Google Drive_files",59,24],[3281,"2025 - סריקות",48,9],[3282,"ערכת מעקב",5,2],[3283,"שרון המעולה רק קריאה",22,5],[3329,"קסם השוקולד -שוקולד טבעוני ללא גלוטן _ חוברת הקורס_files (2)",59,22]],"loose":{"15":273,"3":63,"25":16,"49":104,"35":31,"23":122,"60":92,"26":23,"48":44,"62":36,"64":7,"46":19,"33":52,"27":120,"32":103,"43":15,"52":15,"63":7,"2":1385,"59":20,"8":6,"1":5,"36":105,"53":65,"4":6,"34":42,"37":22,"5":29,"55":13,"7":4,"39":26,"9":1,"10":5,"42":9,"47":7,"14":12,"13":11,"12":3,"41":12,"28":4,"51":20,"56":13,"44":2,"61":18,"54":12,"21":4,"29":5,"24":2},"hidden":{"33":[1,2],"38":[52,1681],"54":[1,1],"55":[11,19],"45":[2,119],"51":[3,55],"15":[5,214],"48":[10,446],"5":[1,1],"57":[1,6639],"53":[3,40],"36":[4,108],"25":[3,53],"27":[1,1],"23":[3,18],"4":[1,1],"2":[1,21],"41":[1,1],"42":[2,1058],"52":[2,10]},"lock":[2,38,42,45,50,51,52,53,54,55,56]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const cats=D.cats, tops=['הוראה','אישי ומשפחה','כספים ומסמכים','גיבויים ישנים','לבדיקה'];
+const blurb={'הוראה':'חומרי לימוד לפי מקצוע, חגים ותלמידים','אישי ומשפחה':'תמונות, נסיעות, מתכונים ומשפחה','כספים ומסמכים':'חשבונות, ביטוחים, בריאות ותעודות','גיבויים ישנים':'גיבויים של מחשבים קודמים. נשמרים כמו שהם','לבדיקה':'תוכנות ישנות ודברים שלא ברור מה הם. נשמרים בצד'};
+const LOCK=new Set(['גיבויים ישנים','הוראה/דוחות תלמידים']);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='mom-folders-v1';
+let st={moves:{},when:'',notes:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const F=D.folders.map(([i,n,c,f])=>({i,n,c,f}));
+const where=x=>st.moves[x.i]??x.c;
+const topOf=c=>cats[c].split('/')[0];
+const label=c=>cats[c].split('/').slice(1).join(' / ')||cats[c];
+const fileCount=c=>F.filter(x=>where(x)===c).reduce((a,x)=>a+x.f,0)+(D.loose[c]||0);
+const topCount=t=>cats.map((c,j)=>j).filter(j=>topOf(j)===t).reduce((a,j)=>a+fileCount(j),0);
+const n=x=>x.toLocaleString('he-IL');
+function draw(){
+ document.getElementById('tiles').innerHTML=tops.map((t,k)=>`<a class="tile" href="#t${k}"><b>${esc(t)}</b><span>${n(topCount(t))} קבצים</span></a>`).join('');
+ document.getElementById('main').innerHTML=tops.map((t,k)=>{
+  const sub=cats.map((c,j)=>j).filter(j=>topOf(j)===t);
+  const cards=sub.map(j=>{
+   const fs=F.filter(x=>where(x)===j).sort((a,b)=>a.n.localeCompare(b.n,'he'));
+   const lo=D.loose[j]||0, h=(D.hidden||{})[j];
+   if(!fs.length&&!lo&&!h)return'';
+   const isTop=cats[j]===t;
+   const lock=[...LOCK].some(l=>cats[j]===l||cats[j].startsWith(l+'/'));
+   return `<div class="card"><h3>${esc(isTop?'ישר בתוך '+t:label(j))}</h3><p class="sub">${n(fileCount(j))} קבצים${lock?' · לא נוגעים בזה':''}</p><div class="chips">${fs.map(x=>`<button type="button" class="chip${st.moves[x.i]!=null?' moved':''}" data-i="${x.i}" data-n="${esc(x.n)}" ${lock?'disabled':''}>${esc(x.n)} <small>${n(x.f)}</small></button>`).join('')}${h?`<span class="chip priv">${h[0]===1?'תיקייה פרטית אחת':n(h[0])+' תיקיות פרטיות'} <small>${n(h[1])}</small></span>`:''}</div>${lo?`<p class="loose">${fs.length?'ועוד ':''}${n(lo)} קבצים בודדים</p>`:''}</div>`}).join('');
+  return `<section class="band top-folder" id="t${k}"><div class="wrap"><h2>${esc(t)}</h2><p>${esc(blurb[t])}</p><div class="grid">${cards}</div></div></section>`}).join('');
+ filter();
+ const m=Object.keys(st.moves).length;
+ document.getElementById('status').innerHTML=m?`<b>${m===1?'תיקייה אחת':m+' תיקיות'}</b> ${m===1?'הועברה':'הועברו'} · <a href="#send">לשליחה</a>`:'עוד לא הועברו תיקיות';
+ document.getElementById('changes').innerHTML=Object.entries(st.moves).map(([i,c])=>{const x=F.find(y=>y.i==i);return `<li>"${esc(x.n)}": מ${esc(cats[x.c])} ← אל ${esc(cats[c])} <button class="alt" type="button" data-undo="${x.i}">ביטול</button></li>`}).join('')||'<li class="status">אין שינויים. אפשר לשלוח גם ככה.</li>';
+}
+function filter(){const q=document.getElementById('q').value.trim();for(const b of document.querySelectorAll('.chip'))b.classList.toggle('hide',!!q&&!b.dataset.n.includes(q))}
+const dlg=document.getElementById('dlg'),dest=document.getElementById('dest');
+dest.innerHTML=tops.map(t=>`<optgroup label="${esc(t)}">${cats.map((c,j)=>j).filter(j=>topOf(j)===t&&!LOCK.has(cats[j])).map(j=>`<option value="${j}">${esc(cats[j]===t?t+' (ישר בפנים)':label(j))}</option>`).join('')}</optgroup>`).join('');
+let cur=null;
+document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=F.find(x=>x.i==b.dataset.i);document.getElementById('dlgT').textContent=`איפה לשים את "${cur.n}"?`;dest.value=where(cur);document.getElementById('back').hidden=st.moves[cur.i]==null;dlg.showModal()});
+dlg.addEventListener('close',()=>{if(!cur)return;const v=dlg.returnValue;if(v==='ok'){const c=+dest.value;if(c===cur.c)delete st.moves[cur.i];else st.moves[cur.i]=c}else if(v==='back')delete st.moves[cur.i];cur=null;save();draw()});
+document.getElementById('changes').addEventListener('click',e=>{const u=e.target.dataset.undo;if(u==null)return;delete st.moves[u];save();draw()});
+document.getElementById('q').addEventListener('input',filter);
+const when=document.getElementById('when'),notes=document.getElementById('notes');
+const pad=x=>String(x).padStart(2,'0');
+if(!st.when){const d=new Date();d.setDate(d.getDate()+1);st.when=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T21:00`}
+when.value=st.when;notes.value=st.notes;
+when.addEventListener('input',()=>{st.when=when.value;save()});notes.addEventListener('input',()=>{st.notes=notes.value;save()});
+function msg(){
+ const days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+ let w='';if(st.when){const [d,t]=st.when.split('T'),[y,mo,da]=d.split('-').map(Number),wd=new Date(y,mo-1,da).getDay();w=`יום ${days[wd]} ${da}.${mo}.${y} בשעה ${t}`}
+ const ch=Object.entries(st.moves).map(([i,c])=>{const x=F.find(y=>y.i==i);return `• "${x.n}" אל ${cats[c]}`});
+ return ['עברתי על הסידור של המחשב.',ch.length?'שינויים:\n'+ch.join('\n'):'אין שינויים, אפשר כמו שזה.','מתי להתחיל: '+(w||'עוד לא בחרתי'),st.notes.trim()?'הערות: '+st.notes.trim():'','קוד: '+(Object.entries(st.moves).map(([i,c])=>i+'>'+c).join(',')||'0')].filter(Boolean).join('\n\n');
+}
+document.getElementById('wa').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent(msg()),'_blank','noopener')});
+document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(msg());b.textContent='הועתק ✓'}catch(err){b.textContent='לא הצליח להעתיק'}setTimeout(()=>b.textContent='העתקת ההודעה',2500)});
+draw();
+}
+</script>
+</body>
+</html>
