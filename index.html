@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<!-- Privacy: this page holds no folder names. The folder list loads from a private server only after the right password,
+     and is never stored in this repository. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סידור המחשב של אמא</title>
+<meta name="claude:search" content="Hebrew page showing a proposed new folder layout for a home computer, grouped into five main folders with sub-folders inside. The reader clicks a sub-folder to move it to a different folder, picks a date and time to start, and sends the changes by WhatsApp. Looks like a clean board of labelled folder chips under coloured headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--soft:light-dark(#5b6770,#a9b6bd);--panel:light-dark(#e3ecf0,#18262d);--line:light-dark(#c9d6dc,#2c3e47);--slate:light-dark(#2e6f8e,#7fb8d3);--red:light-dark(#e3120b,#ff6a5f);--chip:light-dark(#ffffff,#10191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:18px;margin:0 0 10px;font-weight:700}
+p{margin:0}
+.top{background:light-dark(#2e6f8e,#1f4f67);color:#fff}
+.top p{font-size:19px;max-width:62ch;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.tile{display:block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:16px;color:#fff;text-decoration:none;min-height:96px}
+.tile b{display:block;font-size:21px}
+.tile span{font-size:15px;opacity:.9}
+.tile:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+#q{flex:1 1 260px;max-width:420px}
+.status{color:var(--soft)}
+.status b{color:var(--red)}
+section.top-folder{border-top:1px solid var(--line)}
+section.top-folder>.wrap>p{color:var(--soft);margin:8px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--panel);border-radius:12px;padding:16px}
+.card .sub{font-size:14px;color:var(--soft);margin:-6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;display:inline-flex;align-items:center;gap:6px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;text-align:start}
+.chip.priv{cursor:default;border-style:dashed;color:var(--soft)}
+.chip small{color:var(--soft);font-size:13px}
+.chip:hover{border-color:var(--slate)}
+.chip.moved{border:2px solid var(--red)}
+.chip.moved::after{content:"הועבר";font-size:13px;color:var(--red);font-weight:700}
+.chip.hide{display:none}
+.loose{font-size:14px;color:var(--soft);margin-top:10px}
+.lock{font-size:15px;color:var(--soft)}
+.send{background:var(--panel)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+label{display:block;font-weight:500;margin-bottom:6px}
+textarea{width:100%;min-height:96px}
+.form input{width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+button{font:inherit;font-size:17px;font-weight:700;border:0;border-radius:10px;padding:12px 22px;min-height:48px;cursor:pointer}
+.go{background:#1a7f4b;color:#fff}
+.alt{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+#changes{margin:14px 0 0;padding-inline-start:20px}
+#changes li{margin-bottom:6px}
+#changes button{font-size:14px;padding:4px 10px;min-height:32px;margin-inline-start:8px}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+body{padding-bottom:84px}
+#bar{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
+#bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+#bar .saved{color:#1a7f4b;font-weight:500}
+#bar button{padding:10px 18px;min-height:44px}
+.partdone{margin-top:20px}
+.tile.ok{background:rgba(255,255,255,.28)}
+.check{color:#1a7f4b}
+dialog{border:0;border-radius:14px;padding:24px;max-width:min(460px,92vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{font-size:21px}
+#help{max-width:min(600px,94vw);font-size:19px;line-height:1.5}
+#help h2{outline:0}
+#help ol{margin:18px 0;padding-inline-start:28px}
+#help li{margin-bottom:14px}
+#help li b{display:block}
+#help .calm{background:var(--panel);border-radius:10px;padding:14px 16px}
+#help .go{width:100%;font-size:20px;min-height:56px;margin-top:10px}
+#help .foot{position:sticky;bottom:-24px;background:var(--bg);margin:0 -24px -24px;padding:12px 24px 20px}
+dialog select{width:100%;margin-top:8px}
+#help .alt{width:100%;font-size:19px;min-height:52px}
+#tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;background:transparent;overflow:hidden}
+#tour::backdrop{background:transparent}
+#ring{position:fixed;border:4px solid #ffd54a;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);pointer-events:none}
+#tip{position:fixed;width:min(440px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border-radius:14px;padding:18px 20px;font-size:19px;line-height:1.45}
+#tip h3{font-size:22px;margin:0 0 6px;outline:0}
+#tip .n{font-size:16px;color:var(--soft)}
+#tip .btns{margin-top:14px;gap:10px}
+#tip button{min-height:50px;font-size:18px;padding:10px 20px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>כך יסודרו התיקיות במחשב</h1>
+<p>כל התיקיות שלך יעברו לשש תיקיות ראשיות בתוך "מסמכים". שום קובץ לא נמחק. רוצה שתיקייה תהיה במקום אחר? לוחצים עליה ובוחרים לאן. בסוף העמוד בוחרים מתי להתחיל ושולחים.</p>
+<nav class="tiles" id="tiles"></nav>
+</div></header>
+<section class="band" id="gate"><div class="wrap"><form id="gateForm"><label for="pw">הסיסמה שקיבלת בטלפון</label><div class="tools"><input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go" type="submit" id="pwGo">כניסה</button></div><p class="note" id="pwMsg" role="status" aria-live="polite">צריך להקליד אותה רק פעם אחת.</p></form></div></section>
+<div id="app" hidden>
+<div class="band" style="padding-block:20px"><div class="wrap tools">
+<input id="q" type="search" placeholder="חיפוש תיקייה לפי שם" aria-label="חיפוש תיקייה">
+<span class="status" id="status"></span>
+<button class="alt" type="button" id="helpBtn">איך זה עובד?</button>
+</div></div>
+<main id="main"></main>
+<div id="bar" role="region" aria-label="מצב השמירה"><div class="wrap"><span><span id="barTxt"></span> · <span class="saved" id="savedTxt">נשמר אוטומטית ✓</span></span><button class="go" id="barGo" type="button">לשליחה</button></div></div>
+<section class="band send" id="send"><div class="wrap">
+<h2>סיימת? שולחים</h2>
+<ul id="changes"></ul>
+<div class="form">
+<div><label for="when">מתי להתחיל</label><input id="when" type="datetime-local"></div>
+<div><label for="notes">הערות (לא חובה)</label><textarea id="notes" placeholder="למשל: תיקייה מסוימת שייכת למשפחה"></textarea></div>
+</div>
+<div class="btns"><button class="go" id="sendBtn" type="button">שליחה</button></div>
+<p class="note" id="sent" role="status" aria-live="polite"></p>
+<p class="note">בזמן הסידור עדיף לא לעבוד על המחשב. זה יכול לקחת כמה שעות, ואחר כך הכול יופיע במקום החדש.</p>
+</div></section>
+</div>
+<dialog id="help" aria-labelledby="helpT">
+<h2 id="helpT" tabindex="-1" autofocus>שלום! ככה זה עובד</h2>
+<ol>
+<li><b>מסתכלים על התיקיות</b>גוללים למטה ורואים איפה תהיה כל תיקייה. אם זה נראה לך בסדר, לא צריך לעשות כלום.</li>
+<li><b>רוצה תיקייה במקום אחר?</b>לוחצים עליה, בוחרים לאן היא תעבור, ולוחצים על הכפתור הירוק "העברה".</li>
+<li><b>אפשר לעצור באמצע</b>מה שעשית נשמר לבד. אפשר לסגור ולהמשיך ביום אחר, באותו מחשב.</li>
+<li><b>בסוף שולחים</b>בתחתית הדף בוחרים יום ושעה שבהם לא תצטרכי את המחשב, ולוחצים "שליחה". בזמן הזה משאירים את המחשב דלוק.</li>
+</ol>
+<p class="calm">אי אפשר לקלקל כאן כלום. שום קובץ לא נמחק, ושום דבר לא זז לפני ששלחת. משהו לא ברור? פשוט תתקשרי אליי.</p>
+<div class="foot"><button class="alt" type="button" id="tourGo">להראות לי על המסך, צעד צעד</button>
+<button class="go" type="button" id="helpOk">הבנתי, אפשר להתחיל</button></div>
+</dialog>
+<dialog id="tour" aria-labelledby="tipT"><div id="ring"></div><div id="tip">
+<p class="n" id="tipN"></p><h3 id="tipT" tabindex="-1"></h3><p id="tipX"></p>
+<div class="btns"><button class="go" type="button" id="tipNext"></button><button class="alt" type="button" id="tipBack">הקודם</button><button class="alt" type="button" id="tipEnd">לסגור</button></div>
+</div></dialog>
+<dialog id="dlg"><form method="dialog">
+<h3 id="dlgT"></h3>
+<label for="dest">להעביר אל:</label>
+<select id="dest"></select>
+<div class="btns"><button class="go" value="ok" id="ok">העברה</button><button class="alt" value="back" id="back">להחזיר למקום המקורי</button><button class="alt" value="cancel">ביטול</button></div>
+</form></dialog>
+<script>
+{
+const API='https://mom-relay.vercel.app',PWK='mom-folders-pw';
+function app(D){
+const cats=D.cats, tops=['הוראה','אישי ומשפחה','כספים ומסמכים','גיבויים ישנים','לבדיקה','כפולים'];
+const blurb={'הוראה':'חומרי לימוד לפי מקצוע, חגים ותלמידים','אישי ומשפחה':'תמונות, נסיעות, מתכונים ומשפחה','כספים ומסמכים':'חשבונות, ביטוחים, בריאות ותעודות','גיבויים ישנים':'גיבויים של מחשבים קודמים. נשמרים כמו שהם','לבדיקה':'תוכנות ישנות ודברים שלא ברור מה הם. נשמרים בצד','כפולים':'עותקים זהים של קבצים שכבר קיימים במקום אחר. נשמרים בצד, לא נמחקים'};
+const LOCK=new Set(['גיבויים ישנים','הוראה/דוחות תלמידים','כפולים']);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='mom-folders-v'+(D.v||1);
+let st={moves:{},when:'',notes:'',done:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const savedTxt=()=>document.getElementById('savedTxt');
+const save=()=>{let ok=true;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){ok=false}const s=savedTxt();if(s){s.textContent=ok?'נשמר אוטומטית ✓':'לא נשמר, לא לסגור את הדף';s.style.color=ok?'':'var(--red)'}};
+const F=D.folders.map(([i,n,c,f])=>({i,n,c,f}));
+const where=x=>st.moves[x.i]??x.c;
+const topOf=c=>cats[c].split('/')[0];
+const label=c=>cats[c].split('/').slice(1).join(' / ')||cats[c];
+const fileCount=c=>F.filter(x=>where(x)===c).reduce((a,x)=>a+x.f,0)+(D.loose[c]||0)+((D.hidden||{})[c]||[0,0])[1];
+const topCount=t=>cats.map((c,j)=>j).filter(j=>topOf(j)===t).reduce((a,j)=>a+fileCount(j),0);
+const n=x=>x.toLocaleString('he-IL');
+function draw(){
+ document.getElementById('tiles').innerHTML=tops.map((t,k)=>`<a class="tile${st.done[k]?' ok':''}" href="#t${k}"><b>${st.done[k]?'✓ ':''}${esc(t)}</b><span>${n(topCount(t))} קבצים${st.done[k]?' · עברתי':''}</span></a>`).join('');
+ document.getElementById('main').innerHTML=tops.map((t,k)=>{
+  const sub=cats.map((c,j)=>j).filter(j=>topOf(j)===t);
+  const cards=sub.map(j=>{
+   const fs=F.filter(x=>where(x)===j).sort((a,b)=>a.n.localeCompare(b.n,'he'));
+   const lo=D.loose[j]||0, h=(D.hidden||{})[j];
+   if(!fs.length&&!lo&&!h)return'';
+   const isTop=cats[j]===t;
+   const lock=[...LOCK].some(l=>cats[j]===l||cats[j].startsWith(l+'/'));
+   return `<div class="card"><h3>${esc(isTop?'ישר בתוך '+t:label(j))}</h3><p class="sub">${n(fileCount(j))} קבצים${lock?' · לא נוגעים בזה':''}</p><div class="chips">${fs.map(x=>`<button type="button" class="chip${st.moves[x.i]!=null?' moved':''}" data-i="${x.i}" data-n="${esc(x.n)}" ${lock?'disabled':''}>${esc(x.n)} <small>${n(x.f)}</small></button>`).join('')}${h?`<span class="chip priv">${h[0]===1?'תיקייה פרטית אחת':n(h[0])+' תיקיות פרטיות'} <small>${n(h[1])}</small></span>`:''}</div>${lo?`<p class="loose">${fs.length?'ועוד ':''}${n(lo)} קבצים בודדים</p>`:''}</div>`}).join('');
+  return `<section class="band top-folder" id="t${k}"><div class="wrap"><h2>${st.done[k]?'<span class="check">✓</span> ':''}${esc(t)}</h2><p>${esc(blurb[t])}</p><div class="grid">${cards}</div><div class="btns partdone"><button type="button" class="${st.done[k]?'alt':'go'}" data-part="${k}">${st.done[k]?'לחזור ולעבור על החלק הזה שוב':(k<tops.length-1?'סיימתי את החלק הזה, להמשיך':'סיימתי את החלק האחרון')}</button></div></div></section>`}).join('');
+ filter();
+ const m=Object.keys(st.moves).length;
+ document.getElementById('status').innerHTML=m?`<b>${m===1?'תיקייה אחת':m+' תיקיות'}</b> ${m===1?'הועברה':'הועברו'} · <a href="#send">לשליחה</a>`:'עוד לא הועברו תיקיות';
+ document.getElementById('changes').innerHTML=Object.entries(st.moves).map(([i,c])=>{const x=F.find(y=>y.i==i);return `<li>"${esc(x.n)}": מ${esc(cats[x.c])} ← אל ${esc(cats[c])} <button class="alt" type="button" data-undo="${x.i}">ביטול</button></li>`}).join('')||'<li class="status">אין שינויים. אפשר לשלוח גם ככה.</li>';
+}
+function filter(){const q=document.getElementById('q').value.trim();for(const b of document.querySelectorAll('.chip'))b.classList.toggle('hide',!!q&&!b.dataset.n.includes(q))}
+const dlg=document.getElementById('dlg'),dest=document.getElementById('dest');
+dest.innerHTML=tops.map(t=>`<optgroup label="${esc(t)}">${cats.map((c,j)=>j).filter(j=>topOf(j)===t&&!LOCK.has(cats[j])).map(j=>`<option value="${j}">${esc(cats[j]===t?t+' (ישר בפנים)':label(j))}</option>`).join('')}</optgroup>`).join('');
+let cur=null;
+document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=F.find(x=>x.i==b.dataset.i);document.getElementById('dlgT').textContent=`איפה לשים את "${cur.n}"?`;dest.value=where(cur);document.getElementById('back').hidden=st.moves[cur.i]==null;dlg.showModal()});
+dlg.addEventListener('close',()=>{if(!cur)return;const v=dlg.returnValue;if(v==='ok'){const c=+dest.value;if(c===cur.c)delete st.moves[cur.i];else st.moves[cur.i]=c}else if(v==='back')delete st.moves[cur.i];cur=null;save();draw()});
+document.getElementById('changes').addEventListener('click',e=>{const u=e.target.dataset.undo;if(u==null)return;delete st.moves[u];save();draw()});
+document.getElementById('q').addEventListener('input',filter);
+const when=document.getElementById('when'),notes=document.getElementById('notes');
+const pad=x=>String(x).padStart(2,'0');
+if(!st.when){const d=new Date();d.setDate(d.getDate()+1);st.when=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T21:00`}
+when.value=st.when;notes.value=st.notes;
+when.addEventListener('input',()=>{st.when=when.value;save()});notes.addEventListener('input',()=>{st.notes=notes.value;save()});
+function msg(){
+ const days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+ let w='';if(st.when){const [d,t]=st.when.split('T'),[y,mo,da]=d.split('-').map(Number),wd=new Date(y,mo-1,da).getDay();w=`יום ${days[wd]} ${da}.${mo}.${y} בשעה ${t}`}
+ const ch=Object.entries(st.moves).map(([i,c])=>{const x=F.find(y=>y.i==i);return `• "${x.n}" אל ${cats[c]}`});
+ return ['עברתי על הסידור של המחשב.',ch.length?'שינויים:\n'+ch.join('\n'):'אין שינויים, אפשר כמו שזה.','מתי להתחיל: '+(w||'עוד לא בחרתי'),st.notes.trim()?'הערות: '+st.notes.trim():'','קוד: '+(Object.entries(st.moves).map(([i,c])=>i+'>'+c).join(',')||'0')].filter(Boolean).join('\n\n');
+}
+const sendBtn=document.getElementById('sendBtn'),sent=document.getElementById('sent');
+sendBtn.addEventListener('click',async()=>{
+ if(!st.when){sent.textContent='צריך לבחור מתי להתחיל.';when.focus();return}
+ sendBtn.disabled=true;sent.textContent='שולח…';
+ try{
+  const r=await fetch('https://mom-relay.vercel.app/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:D.v||1,moves:Object.entries(st.moves).map(([i,c])=>[+i,c]),when:st.when,notes:st.notes.slice(0,2000)})});
+  if(!r.ok)throw new Error(r.status);
+  sent.innerHTML='';const p=document.createElement('b');p.textContent='נשלח ✓ ';sent.append(p,'הסידור יתחיל ב'+msg().split('מתי להתחיל: ')[1].split('\n')[0]+'. אפשר לשנות ולשלוח שוב.');
+ }catch(e){
+  sent.innerHTML='';sent.append('לא הצליח לשלוח. ');const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(msg());a.target='_blank';a.rel='noopener';a.textContent='אפשר לשלוח בוואטסאפ במקום';sent.append(a);
+ }
+ sendBtn.disabled=false;
+});
+function bar(){const m=Object.keys(st.moves).length,d=tops.filter((_,k)=>st.done[k]).length;
+ document.getElementById('barTxt').textContent=`עברת על ${d} מתוך ${tops.length} חלקים · ${m?(m===1?'תיקייה אחת הועברה':m+' תיקיות הועברו'):'אין שינויים'}`;
+ document.getElementById('barGo').textContent=d===tops.length?'הכול מוכן, לשליחה':'לשליחה';}
+const _draw=draw;draw=function(){_draw();bar()};
+document.getElementById('barGo').addEventListener('click',()=>document.getElementById('send').scrollIntoView());
+document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('[data-part]');if(!b)return;const k=+b.dataset.part;
+ if(st.done[k])delete st.done[k];else st.done[k]=true;save();draw();
+ if(st.done[k]){const nx=tops.findIndex((_,j)=>j>k&&!st.done[j]);(nx<0?document.getElementById('send'):document.getElementById('t'+nx)).scrollIntoView()}});
+draw();
+{const first=tops.findIndex((_,k)=>!st.done[k]);if(Object.keys(st.done).length&&!location.hash)(first<0?document.getElementById('send'):document.getElementById('t'+first)).scrollIntoView()}
+}
+const gate=document.getElementById('gate'),pw=document.getElementById('pw'),pwMsg=document.getElementById('pwMsg'),pwGo=document.getElementById('pwGo');
+const help=document.getElementById('help'),SEEN='mom-folders-help';
+const showHelp=()=>{help.showModal();help.scrollTop=0};
+function welcome(){let seen=null;try{seen=localStorage.getItem(SEEN)}catch(e){}if(!seen)showHelp()}
+document.getElementById('helpBtn').addEventListener('click',showHelp);
+document.getElementById('helpOk').addEventListener('click',()=>{try{localStorage.setItem(SEEN,'1')}catch(e){}help.close()});
+const STEPS=[
+ [['.card:has(.chip:not([disabled]))'],'כל ריבוע כזה הוא תיקייה חדשה','השם שלה כתוב למעלה. מתחתיו רואים אילו תיקיות שלך ייכנסו לתוכה.'],
+ [['.chip:not([disabled])'],'זו אחת התיקיות שלך','רוצה אותה במקום אחר? לוחצים עליה, בוחרים מקום, ולוחצים "העברה". המספר הקטן אומר כמה קבצים יש בה.'],
+ [['#q'],'מחפשת תיקייה?','כותבים כאן את השם שלה, ורק היא תישאר על המסך. כדי לראות שוב את כולן, מוחקים את מה שכתבת.'],
+ [['[data-part]'],'סיימת לעבור על חלק?','לוחצים כאן, והדף עובר לבד לחלק הבא.'],
+ [['#bar'],'השורה הזאת תמיד למטה','כאן רואים כמה חלקים עברת, ושמה שעשית נשמר.'],
+ [['#send .form','#sendBtn'],'ובסוף, שולחים','בוחרים יום ושעה, ולוחצים "שליחה". עד אז שום דבר לא זז.']
+];
+const tour=document.getElementById('tour'),ring=document.getElementById('ring'),tip=document.getElementById('tip'),tipNext=document.getElementById('tipNext'),tipBack=document.getElementById('tipBack'),tipEnd=document.getElementById('tipEnd');
+let step=0,startY=0;
+function place(){
+ const els=STEPS[step][0].map(s=>document.querySelector(s)).filter(Boolean);
+ const box=()=>{const r=els.map(e=>e.getBoundingClientRect());return{l:Math.min(...r.map(x=>x.left)),r:Math.max(...r.map(x=>x.right)),t:Math.min(...r.map(x=>x.top)),b:Math.max(...r.map(x=>x.bottom))}};
+ const th=tip.offsetHeight,W=innerWidth,H=innerHeight,G=16;let b=box();
+ if(els[0].id!=='bar'){window.scrollBy(0,b.t-Math.max(G,(H-(b.b-b.t)-th-G)/2));b=box()}
+ const l=Math.max(4,b.l-6),r=Math.min(W-4,b.r+6),t=Math.max(4,b.t-6),bt=Math.min(H-4,b.b+6);
+ Object.assign(ring.style,{left:l+'px',top:t+'px',width:r-l+'px',height:bt-t+'px'});
+ const top=bt+G+th<=H?bt+G:(t-G-th>=0?t-G-th:H-th-12);
+ tip.style.top=top+'px';tip.style.left=Math.max(12,Math.min(W-tip.offsetWidth-12,r-tip.offsetWidth))+'px';
+}
+function showStep(){const last=step===STEPS.length-1;
+ document.getElementById('tipN').textContent=`${step+1} מתוך ${STEPS.length}`;
+ document.getElementById('tipT').textContent=STEPS[step][1];document.getElementById('tipX').textContent=STEPS[step][2];
+ tipNext.textContent=last?'הבנתי, אפשר להתחיל':'הבא';tipBack.hidden=step===0;tipEnd.hidden=last;
+ place();document.getElementById('tipT').focus({preventScroll:true})}
+document.getElementById('tourGo').addEventListener('click',()=>{help.close();const q=document.getElementById('q');if(q.value){q.value='';q.dispatchEvent(new Event('input'))}startY=scrollY;step=0;tour.showModal();showStep()});
+tipNext.addEventListener('click',()=>{if(step===STEPS.length-1){try{localStorage.setItem(SEEN,'1')}catch(e){}tour.close()}else{step++;showStep()}});
+tipBack.addEventListener('click',()=>{step--;showStep()});
+tipEnd.addEventListener('click',()=>{try{localStorage.setItem(SEEN,'1')}catch(e){}tour.close()});
+tour.addEventListener('close',()=>window.scrollTo(0,startY));
+addEventListener('resize',()=>{if(tour.open)place()});
+async function unlock(p){const r=await fetch(API+'/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pw:p})});if(!r.ok)throw r.status;return (await r.json()).data}
+async function tryOpen(p,quiet){
+ pwGo.disabled=true;if(!quiet)pwMsg.textContent='בודק…';
+ try{const d=await unlock(p);try{localStorage.setItem(PWK,p)}catch(e){}gate.hidden=true;document.getElementById('app').hidden=false;app(d);welcome()}
+ catch(e){try{localStorage.removeItem(PWK)}catch(err){}gate.hidden=false;pwMsg.textContent=quiet?'צריך להקליד את הסיסמה.':(e===401?'הסיסמה לא נכונה. אפשר לנסות שוב.':'משהו לא עבד. כדאי לנסות שוב עוד מעט.');pw.focus()}
+ pwGo.disabled=false}
+document.getElementById('gateForm').addEventListener('submit',e=>{e.preventDefault();if(pw.value.trim())tryOpen(pw.value,false)});
+{let saved=null;try{saved=localStorage.getItem(PWK)}catch(e){}if(saved){pwMsg.textContent='פותח…';tryOpen(saved,true)}}
+}
+</script>
