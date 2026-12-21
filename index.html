@@ -190,7 +190,8 @@ document.getElementById('changes').addEventListener('click',e=>{const u=e.target
 document.getElementById('q').addEventListener('input',filter);
 const when=document.getElementById('when'),notes=document.getElementById('notes');
 const pad=x=>String(x).padStart(2,'0');
-if(!st.when){const d=new Date();d.setDate(d.getDate()+1);st.when=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T21:00`}
+const past=()=>{const d=new Date();return st.when<`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+if(!st.when||past()){const d=new Date();d.setDate(d.getDate()+1);st.when=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T21:00`}
 when.value=st.when;notes.value=st.notes;
 when.addEventListener('input',()=>{st.when=when.value;save()});notes.addEventListener('input',()=>{st.notes=notes.value;save()});
 function msg(){
@@ -202,10 +203,13 @@ function msg(){
 const sendBtn=document.getElementById('sendBtn'),sent=document.getElementById('sent');
 sendBtn.addEventListener('click',async()=>{
  if(!st.when){sent.textContent='צריך לבחור מתי להתחיל.';when.focus();return}
+ if(past()){sent.textContent='השעה שבחרת כבר עברה. צריך לבחור שעה חדשה.';when.focus();return}
+ const all={...Object.fromEntries((st.sent||[]).map(i=>[i,F.find(x=>x.i==i).c])),...st.moves};
  sendBtn.disabled=true;sent.textContent='שולח…';
  try{
-  const r=await fetch('https://mom-relay.vercel.app/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:D.v||1,moves:Object.entries(st.moves).map(([i,c])=>[+i,c]),when:st.when,notes:st.notes.slice(0,2000)})});
+  const r=await fetch('https://mom-relay.vercel.app/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:D.v||1,moves:Object.entries(all).map(([i,c])=>[+i,c]),when:st.when,notes:st.notes.slice(0,2000)})});
   if(!r.ok)throw new Error(r.status);
+  st.sent=Object.keys(all);save();
   sent.innerHTML='';const p=document.createElement('b');p.textContent='נשלח ✓ ';sent.append(p,'הסידור יתחיל ב'+msg().split('מתי להתחיל: ')[1].split('\n')[0]+'. אפשר לשנות ולשלוח שוב.');
  }catch(e){
   sent.innerHTML='';sent.append('לא הצליח לשלוח. ');const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(msg());a.target='_blank';a.rel='noopener';a.textContent='אפשר לשלוח בוואטסאפ במקום';sent.append(a);
